@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard · Bill Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="../static/css/style.css">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="page">
+    <h1>Upcoming bills</h1>
+
+    <section class="summary">
+        <div class="stat">
+            <span class="stat-label">Total unpaid</span>
+            <span class="stat-value"
+                  th:text="${'$' + #numbers.formatDecimal(totalUnpaid, 1, 'COMMA', 2, 'POINT')}">$0.00</span>
+        </div>
+        <div class="stat">
+            <span class="stat-label">Overdue</span>
+            <span class="stat-value" th:text="${overdueCount}">0</span>
+        </div>
+    </section>
+
+    <p class="empty" th:if="${#lists.isEmpty(bills)}">Nothing to pay right now. Every bill is paid.</p>
+
+    <table class="bills" th:unless="${#lists.isEmpty(bills)}">
+        <thead>
+        <tr>
+            <th>Due</th>
+            <th>Company</th>
+            <th>Bill</th>
+            <th class="num">Amount</th>
+            <th><span class="visually-hidden">Actions</span></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="bill : ${bills}">
+            <td>
+                <span th:text="${#temporals.format(bill.dueDate, 'MMM d, yyyy')}">Dec 1, 2026</span>
+            </td>
+            <td>
+                <a th:href="@{/companies/{id}(id=${bill.company.id})}" th:text="${bill.company.name}">Hydro Ottawa</a>
+            </td>
+            <td th:text="${bill.description}">November electricity</td>
+            <td class="num" th:text="${'$' + #numbers.formatDecimal(bill.amount, 1, 'COMMA', 2, 'POINT')}">$0.00</td>
+            <td class="actions">
+                <a class="button small" th:href="@{/bills/{id}/paid(id=${bill.id})}">Mark as paid</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

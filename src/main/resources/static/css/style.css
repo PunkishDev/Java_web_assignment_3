@@ -1,0 +1,287 @@
+/* Bill Manager stylesheet. You don't need to change anything in this file. */
+
+:root {
+    --ink: #1d2433;
+    --ink-soft: #5b6478;
+    --line: #dfe3ea;
+    --paper: #f6f7f9;
+    --card: #ffffff;
+    --accent: #2f5bd3;
+    --accent-dark: #2247ad;
+    --good: #1f7a4d;
+    --good-bg: #e5f4ec;
+    --danger: #b42318;
+    --danger-bg: #fdecea;
+    --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+
+h1 { font-size: 1.75rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.2rem; margin: 2rem 0 0.75rem; }
+
+/* ---------- Top bar ---------- */
+
+.site-header {
+    background: var(--ink);
+    color: #fff;
+}
+
+.site-header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+}
+
+.site-header nav a {
+    color: #d5dbe8;
+    text-decoration: none;
+    margin-left: 1.25rem;
+}
+
+.site-header nav a:hover { color: #fff; }
+
+/* ---------- Page layout ---------- */
+
+.page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+}
+
+.page.narrow { max-width: 560px; }
+
+.page-title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.back { margin: 0 0 1rem; font-size: 0.9rem; }
+.subtle { color: var(--ink-soft); margin: 0 0 1rem; }
+.optional { color: var(--ink-soft); font-weight: 400; }
+
+.empty {
+    background: var(--card);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- Dashboard summary ---------- */
+
+.summary {
+    display: flex;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.stat {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label { color: var(--ink-soft); font-size: 0.9rem; }
+.stat-value { font-size: 1.6rem; font-weight: 700; }
+
+/* ---------- Tables ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+th, td {
+    padding: 0.7rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+}
+
+th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    background: #fafbfc;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.actions form { display: inline; margin: 0; }
+
+/* ---------- Overdue bills ----------
+   An element with class="past-due" inside a table row turns that whole row red. */
+
+.past-due {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: var(--danger);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+tr:has(.past-due) td {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+tr:has(.past-due) td a { color: var(--danger); }
+
+/* ---------- Paid / unpaid status ---------- */
+
+.status {
+    display: inline-block;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status.paid { background: var(--good-bg); color: var(--good); }
+.status.unpaid { background: #eef1f6; color: var(--ink-soft); }
+
+/* ---------- Buttons ---------- */
+
+.button {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover { background: var(--accent-dark); color: #fff; }
+
+.button.secondary {
+    background: var(--card);
+    color: var(--accent);
+}
+
+.button.secondary:hover { background: #eef2fc; color: var(--accent-dark); }
+
+.button.danger {
+    background: var(--card);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.button.danger:hover { background: var(--danger-bg); }
+
+.button.small { padding: 0.3rem 0.65rem; font-size: 0.85rem; }
+
+.button-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+/* ---------- Forms ---------- */
+
+.form {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-top: 1rem;
+}
+
+.field { margin-bottom: 1.1rem; }
+
+.field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="date"] {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font: inherit;
+}
+
+.field input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.field input.invalid { border-color: var(--danger); }
+
+.field.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.field.checkbox label { margin: 0; font-weight: 400; }
+
+.error {
+    color: var(--danger);
+    font-size: 0.9rem;
+    margin: 0.3rem 0 0;
+}
+
+@media (max-width: 640px) {
+    .summary { flex-direction: column; }
+    th, td { padding: 0.55rem 0.6rem; }
+}

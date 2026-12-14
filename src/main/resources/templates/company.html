@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${company.name} + ' · Bill Manager'">Company · Bill Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="../static/css/style.css">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="page">
+    <p class="back"><a th:href="@{/companies}">← All companies</a></p>
+
+    <div class="page-title">
+        <div>
+            <h1 th:text="${company.name}">Hydro Ottawa</h1>
+            <p class="subtle" th:unless="${#strings.isEmpty(company.accountNumber)}">
+                Account <span th:text="${company.accountNumber}">HO-448120</span>
+            </p>
+        </div>
+        <div class="button-row">
+            <a class="button secondary" th:href="@{/companies/{id}/edit(id=${company.id})}">Edit company</a>
+            <a class="button" th:href="@{/companies/{id}/bills/new(id=${company.id})}">Add a bill</a>
+        </div>
+    </div>
+
+    <h2>Bills</h2>
+
+    <p class="empty" th:if="${#lists.isEmpty(bills)}">No bills from this company yet.</p>
+
+    <table class="bills" th:unless="${#lists.isEmpty(bills)}">
+        <thead>
+        <tr>
+            <th>Due</th>
+            <th>Bill</th>
+            <th class="num">Amount</th>
+            <th>Status</th>
+            <th><span class="visually-hidden">Actions</span></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="bill : ${bills}">
+            <td>
+                <span th:text="${#temporals.format(bill.dueDate, 'MMM d, yyyy')}">Dec 1, 2026</span>
+            </td>
+            <td th:text="${bill.description}">November electricity</td>
+            <td class="num" th:text="${'$' + #numbers.formatDecimal(bill.amount, 1, 'COMMA', 2, 'POINT')}">$0.00</td>
+            <td>
+                <span class="status paid" th:if="${bill.paid}">Paid</span>
+                <span class="status unpaid" th:unless="${bill.paid}">Unpaid</span>
+            </td>
+            <td class="actions">
+                <a class="button small secondary" th:href="@{/bills/{id}/edit(id=${bill.id})}">Edit</a>
+                <a class="button small danger" th:href="@{/bills/{id}/delete(id=${bill.id})}"
+                   onclick="return confirm('Delete this bill?');">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

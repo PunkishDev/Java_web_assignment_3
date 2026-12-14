@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- The top bar on every page: <header th:replace="~{fragments :: header}"></header> -->
+<header class="site-header" th:fragment="header">
+    <div class="site-header-inner">
+        <a class="brand" th:href="@{/}">Bill Manager</a>
+        <nav>
+            <a th:href="@{/}">Dashboard</a>
+            <a th:href="@{/companies}">Companies</a>
+        </nav>
+    </div>
+</header>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Companies · Bill Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="../static/css/style.css">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="page">
+    <div class="page-title">
+        <h1>Companies</h1>
+        <a class="button" th:href="@{/companies/new}">Add a company</a>
+    </div>
+
+    <p class="empty" th:if="${#lists.isEmpty(companies)}">No companies yet. Add one to start tracking its bills.</p>
+
+    <table th:unless="${#lists.isEmpty(companies)}">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Account number</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="company : ${companies}">
+            <td><a th:href="@{/companies/{id}(id=${company.id})}" th:text="${company.name}">Hydro Ottawa</a></td>
+            <td th:text="${#strings.isEmpty(company.accountNumber)} ? '—' : ${company.accountNumber}">HO-448120</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

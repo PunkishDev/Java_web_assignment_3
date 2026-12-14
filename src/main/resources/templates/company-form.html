@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${company.id == null} ? 'Add a company · Bill Manager' : 'Edit company · Bill Manager'">Company · Bill Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="../static/css/style.css">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="page narrow">
+    <p class="back" th:if="${company.id == null}"><a th:href="@{/companies}">← All companies</a></p>
+    <p class="back" th:unless="${company.id == null}"><a th:href="@{/companies/{id}(id=${company.id})}">← Back to the company</a></p>
+
+    <h1 th:text="${company.id == null} ? 'Add a company' : 'Edit company'">Add a company</h1>
+
+    <!-- New companies post to /companies; existing ones post to /companies/{id}. -->
+    <form class="form" method="post" th:object="${company}"
+          th:action="${company.id == null} ? @{/companies} : @{/companies/{id}(id=${company.id})}">
+
+        <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" th:field="*{name}" th:errorclass="invalid" maxlength="100">
+            <p class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Enter the company's name.</p>
+        </div>
+
+        <div class="field">
+            <label for="accountNumber">Account number <span class="optional">(optional)</span></label>
+            <input type="text" id="accountNumber" th:field="*{accountNumber}" th:errorclass="invalid" maxlength="50">
+            <p class="error" th:if="${#fields.hasErrors('accountNumber')}" th:errors="*{accountNumber}">Too long.</p>
+        </div>
+
+        <div class="button-row">
+            <button type="submit" class="button">Save company</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>
