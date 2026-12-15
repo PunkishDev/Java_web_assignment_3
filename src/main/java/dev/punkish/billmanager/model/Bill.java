@@ -36,7 +36,7 @@ public class Bill {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate dueDate;
 
-    private Boolean paid = false;
+    private boolean paid = false;
 
     @ManyToOne(optional = false)
     private Company company;
@@ -48,7 +48,8 @@ public class Bill {
     public String getDescription() { return description; }
     public BigDecimal getAmount() { return amount; }
     public LocalDate getDueDate() { return dueDate; }
-    public Boolean isPaid() { return paid; }
+    public boolean isPaid() { return paid; }
+    public boolean getPaid() { return paid; } //Need the second one for forms
     public Company getCompany() { return company; }
     
     //Setters
@@ -56,10 +57,10 @@ public class Bill {
     public void setDescription(String description) { this.description = description; }
     public void setAmount(BigDecimal amount) { this.amount = amount; }
     public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
-    public void setPaid(Boolean paid) { this.paid = paid; }
+    public void setPaid(boolean paid) { this.paid = paid; }
     public void setCompany(Company company) { this.company = company; }
 
-    public Boolean isPastDueOn(LocalDate today) {
+    public boolean isPastDueOn(LocalDate today) {
         if (dueDate == null) {
             return false;
         }
@@ -71,7 +72,16 @@ public class Bill {
         return false;
     }
 
-    public Boolean isPastDue() {
+    public boolean isPastDue() {
         return isPastDueOn(LocalDate.now());
+    }
+
+    public String toString() {
+        return "id: " + id.toString() + 
+        ", desc: " + description + 
+        ", amount: " + amount.toString() + 
+        ", due date: " + dueDate.toString() + 
+        ", paid: " + paid +
+        ", company: " + company;
     }
 }

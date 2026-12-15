@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 // TODO: Adding, editing, deleting and paying bills. See "Pages and URLs" in the brief.
@@ -64,6 +66,67 @@ public class BillController {
 
         return "redirect:/companies/" + companyId;
     }
+
+    @GetMapping("/bills/{id}/edit")
+    public String edit(@PathVariable Long id, Model model) {
+        Optional<Bill> bill = billRepo.findById(id);
+
+        if (bill.isEmpty()) {
+            return "redirect:/";
+        }
+
+        model.addAttribute("bill", bill.get());
+        model.addAttribute("company", bill.get().getCompany());
+
+        return "bill-form";
+    }
     
+    @PostMapping("/bills/{id}")
+    public String update(@PathVariable Long id, @ModelAttribute @Valid Bill bill, BindingResult result, Model model) {
+        Optional<Bill> existing = billRepo.findById(id);
+
+        if (existing.isEmpty()) {
+            return "redirect:/";
+        }
+
+        if (result.hasErrors()) {
+            model.addAttribute("bill", bill);
+            model.addAttribute("company", bill.getCompany());
+
+            return "bill-form";
+        }
+
+        bill.setCompany(existing.get().getCompany());
+        billRepo.save(bill);
+
+        return "redirect:/companies/" + bill.getCompany().getId();
+    }
+
+    @GetMapping("/bills/{id}/delete")
+    public String delete(@PathVariable Long id) {
+        Optional<Bill> bill = billRepo.findById(id);
+
+        if (bill.isEmpty()) {
+            return "redirect:/";
+        }
+
+        billRepo.delete(bill.get());
+
+        return "redirect:/companies/" + bill.get().getCompany().getId();
+    }
     
+    @GetMapping("/bills/{id}/paid")
+    public String paid(@PathVariable Long id) {
+        Optional<Bill> bill = billRepo.findById(id);
+
+        if (bill.isEmpty()) {
+            return "redirect:/";
+        }
+
+        bill.get().setPaid(true);
+
+        billRepo.save(bill.get());
+
+        return "redirect:/";
+    }
 }

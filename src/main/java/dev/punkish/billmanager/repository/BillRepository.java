@@ -8,6 +8,6 @@ import dev.punkish.billmanager.model.Bill;
 
 // TODO: The Spring Data repository for bills. See "The contract" in the brief.
 public interface BillRepository extends JpaRepository<Bill, Long>{
-    List<Bill> findByPaidOrderByDueDateAsc(Boolean paid);
+    List<Bill> findByPaidFalseOrderByDueDateAsc();
     List<Bill> findByCompanyIdOrderByDueDateAsc(Long companyId);
 }

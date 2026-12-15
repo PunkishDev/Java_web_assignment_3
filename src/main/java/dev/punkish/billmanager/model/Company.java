@@ -30,4 +30,8 @@ public class Company {
     public void setId(Long id) { this.id = id; }
     public void setName(String name) { this.name = name; }
     public void setAccountNumber(String accountNumber) { this.accountNumber = accountNumber; }
+
+    public String toString() {
+        return "id: " + id + ", name: " + name + ", accountNumber: " + accountNumber;
+    }
 }

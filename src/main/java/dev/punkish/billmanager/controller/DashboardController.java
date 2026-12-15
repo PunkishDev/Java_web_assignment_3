@@ -7,7 +7,6 @@ import java.util.List;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 
 import dev.punkish.billmanager.model.Bill;
 import dev.punkish.billmanager.repository.BillRepository;
@@ -24,7 +23,7 @@ public class DashboardController {
 
     @GetMapping("/")
     public String dashboard(Model model) {
-        List<Bill> bills = billRepo.findByPaidOrderByDueDateAsc(false);
+        List<Bill> bills = billRepo.findByPaidFalseOrderByDueDateAsc();
         BigDecimal totalUnpaid = BillCalculator.totalUnpaid(bills);
         int overdueCount = BillCalculator.countPastDue(bills, LocalDate.now());
 

@@ -37,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class ContractCheckTest {
 
-    private static final String BASE = "com.example.billmanager.";
+    private static final String BASE = "dev.punkish.billmanager.";
 
     private final List<String> problems = new ArrayList<>();
 
