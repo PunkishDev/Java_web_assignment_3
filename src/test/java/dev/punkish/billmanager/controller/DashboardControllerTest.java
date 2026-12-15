@@ -6,6 +6,12 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+import java.util.List;
+
+import dev.punkish.billmanager.model.Bill;
 import dev.punkish.billmanager.repository.BillRepository;
 
 // TODO: when you start on these tests, remove the // from every line of this file
@@ -22,13 +28,18 @@ class DashboardControllerTest {
 
     @Test
     void dashboardShowsUnpaidBills() throws Exception {
+        List<Bill> expectedBills = billRepository.findByPaidFalseOrderByDueDateAsc();
         mockMvc.perform(get("/"))
             .andExpect(status().isOk())
-            .andExpect(view().name("bills"));
+            .andExpect(view().name("dashboard"))
+            .andExpect(model().attribute("bills", expectedBills));
     }
 
-    // void dashboardShowsTotalUnpaidAndOverdueCount() throws Exception {
-    // }
+    void dashboardShowsTotalUnpaidAndOverdueCount() throws Exception {
+        mockMvc.perform(get("/"))
+            .andExpect(model().attribute("totalUnpaid", 638.77))
+            .andExpect(model().attribute("overdueCount", 2));
+    }
 
     // void dashboardMarksOverdueBillsInRed() throws Exception {
     // }
